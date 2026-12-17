@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusBoard — Drag &amp; Drop Kanban</title>
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='52%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='15' fill='url(%23g)'/%3E%3Crect x='14' y='15' width='10' height='34' rx='4' fill='%23FFFFFF'/%3E%3Crect x='27' y='15' width='10' height='23' rx='4' fill='%23FFFFFF'/%3E%3Crect x='40' y='15' width='10' height='30' rx='4' fill='%23FFFFFF'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='15' fill='%230F172A'/%3E%3Crect x='14' y='15' width='10' height='34' rx='4' fill='%23818CF8'/%3E%3Crect x='27' y='15' width='10' height='23' rx='4' fill='%2338BDF8'/%3E%3Crect x='40' y='15' width='10' height='30' rx='4' fill='%2334D399'/%3E%3C/svg%3E">
+    <link id="dynamicFavicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='52%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='15' fill='url(%23g)'/%3E%3Crect x='14' y='15' width='10' height='34' rx='4' fill='%23FFFFFF'/%3E%3Crect x='27' y='15' width='10' height='23' rx='4' fill='%23FFFFFF'/%3E%3Crect x='40' y='15' width='10' height='30' rx='4' fill='%23FFFFFF'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <section id="authScreen" class="auth-screen">
+        <button id="authThemeToggle" class="icon-circle-btn auth-theme-btn" type="button" title="Dark / Light rejim">
+            <i class="fa-solid fa-sun"></i>
+        </button>
+
+        <div class="auth-layout">
+            <div class="auth-showcase">
+                <div class="brand-badge">
+                    <span class="brand-logo-box">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </span>
+                    <span class="brand-title">NexusBoard</span>
+                    <span class="brand-pill">PRO v2.0</span>
+                </div>
+
+                <h1 class="showcase-heading">Loyihalaringizni <span>aqlli Kanban</span> bilan boshqaring</h1>
+                <p class="showcase-text">Ustunlar yarating, kartochkalarni silliq Drag &amp; Drop qiling, ustuvorlik bo‘yicha filtrlang va barcha o‘zgarishlarni brauzerda xavfsiz saqlang.</p>
+
+                <div class="showcase-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">
+                            <i class="fa-solid fa-arrows-up-down-left-right"></i>
+                        </span>
+                        <div>
+                            <h3>Aniq Drag &amp; Drop</h3>
+                            <p>Kartochkalarni ustunlararo va ustun ichidagi istalgan tartibga osongina ko‘chiring.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </span>
+                        <div>
+                            <h3>Tezkor qidiruv va filtr</h3>
+                            <p>Vazifalarni sarlavha, teg yoki muhimlik darajasi bo‘yicha bir zumda toping.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                        </span>
+                        <div>
+                            <h3>Avtomatik saqlash va JSON eksport</h3>
+                            <p>Har bir harakat LocalStorage ga saqlanadi va zaxira nusxa yuklab olish mumkin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <div id="authTabIndicator" class="auth-tab-indicator"></div>
+                    <button id="tabLogin" class="auth-tab active" type="button">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Kirish</span>
+                    </button>
+                    <button id="tabSignup" class="auth-tab" type="button">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Ro‘yxatdan o‘tish</span>
+                    </button>
+                </div>
+
+                <form id="authForm" class="auth-form" novalidate>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="authFirstName">Ism <span class="req">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user"></i>
+                                <input id="authFirstName" type="text" placeholder="Ismingiz" autocomplete="given-name" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="authLastName">Familiya <span class="opt">(ixtiyoriy)</span></label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-id-badge"></i>
+                                <input id="authLastName" type="text" placeholder="Familiyangiz" autocomplete="family-name">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="authEmail">Email <span class="req">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input id="authEmail" type="email" placeholder="example@mail.uz" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="authPassword">Parol <span class="req">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input id="authPassword" type="password" placeholder="Kamida 6 ta belgi" autocomplete="current-password" required>
+                            <button id="togglePasswordBtn" class="eye-btn" type="button" title="Parolni ko‘rsatish">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="confirmPasswordGroup" class="input-group hidden">
+                        <label for="authConfirmPassword">Parolni tasdiqlash <span class="req">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <input id="authConfirmPassword" type="password" placeholder="Parolni qayta kiriting" autocomplete="new-password">
+                            <button id="toggleConfirmBtn" class="eye-btn" type="button" title="Parolni ko‘rsatish">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="authError" class="form-error hidden">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span id="authErrorText"></span>
+                    </div>
+
+                    <button class="btn-primary btn-full" type="submit">
+                        <span id="authSubmitText">Ish maydoniga kirish</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>yoki tezkor kirish</span>
+                </div>
+
+                <button id="googleLoginBtn" class="social-btn google btn-full" type="button">
+                    <i class="fa-brands fa-google"></i>
+                    <span>Google orqali davom etish</span>
+                </button>
+
+                <div class="auth-footer-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Ma‘lumotlaringiz faqat sizning qurilmangizdagi LocalStorage da saqlanadi.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="loadingScreen" class="loading-screen hidden" aria-live="polite">
+        <div class="loader-container">
+            <div class="orbital-scene">
+                <span class="orbit-ring ring-1"></span>
+                <span class="orbit-ring ring-2"></span>
+                <span class="orbit-ring ring-3"></span>
+                <div class="orbital-core">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+            </div>
+
+            <div class="loader-badge">
+                <span class="pulse-dot"></span>
+                <span>ISH MAYDONI YUKLANMOQDA</span>
+            </div>
+
+            <h2 id="loaderGreeting" class="loader-greeting">Hello, User</h2>
+            <p id="loaderStatusText" class="loader-status">Ish maydoni tayyorlanmoqda...</p>
+
+            <div class="loader-progress-wrap">
+                <div class="loader-progress-bar">
+                    <div id="loaderProgressFill" class="loader-progress-fill"></div>
+                </div>
+                <span id="loaderPercent" class="loader-percent">0%</span>
+            </div>
+
+            <div class="loader-steps">
+                <div id="loaderStep1" class="loader-step">
+                    <i class="fa-regular fa-circle"></i>
+                    <span>Profil tekshirilmoqda</span>
+                </div>
+                <div id="loaderStep2" class="loader-step">
+                    <i class="fa-regular fa-circle"></i>
+                    <span>Doskalar yuklanmoqda</span>
+                </div>
+                <div id="loaderStep3" class="loader-step">
+                    <i class="fa-regular fa-circle"></i>
+                    <span>Drag &amp; Drop sozlanmoqda</span>
+                </div>
+                <div id="loaderStep4" class="loader-step">
+                    <i class="fa-regular fa-circle"></i>
+                    <span>Tizim ishga tayyor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="appShell" class="app-shell hidden">
+        <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-badge compact">
+                    <span class="brand-logo-box">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </span>
+                    <span class="brand-title">NexusBoard</span>
+                </div>
+                <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" title="Yopish">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="user-profile-card">
+                <div id="sidebarAvatar" class="user-avatar">U</div>
+                <div class="user-meta">
+                    <strong id="sidebarUserName">User</strong>
+                    <span id="sidebarUserEmail">user@nexusboard.uz</span>
+                </div>
+                <span class="online-indicator" title="Faol"></span>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-header">
+                    <span>LOYIHA DOSKALARI</span>
+                    <button id="addBoardBtn" class="mini-add-btn" type="button" title="Yangi doska">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+                <ul id="boardList" class="board-list"></ul>
+            </div>
+
+            <div class="sidebar-stats">
+                <div class="stats-title">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Doska statistikasi</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-pill">
+                        <span class="stat-label">Jami</span>
+                        <strong id="statTotal">0</strong>
+                    </div>
+                    <div class="stat-pill danger">
+                        <span class="stat-label">Muhim</span>
+                        <strong id="statHigh">0</strong>
+                    </div>
+                    <div class="stat-pill success">
+                        <span class="stat-label">Bajarildi</span>
+                        <strong id="statDone">0</strong>
+                    </div>
+                </div>
+                <div class="progress-summary">
+                    <div class="progress-summary-head">
+                        <span>Progress</span>
+                        <span id="statProgressText">0%</span>
+                    </div>
+                    <div class="mini-progress-track">
+                        <div id="statProgressFill" class="mini-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="exportJsonBtn" class="sidebar-action-btn" type="button">
+                    <i class="fa-solid fa-file-export"></i>
+                    <span>JSON Eksport</span>
+                </button>
+                <button id="resetDemoBtn" class="sidebar-action-btn" type="button">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Namuna ma‘lumot</span>
+                </button>
+                <button id="logoutBtn" class="sidebar-action-btn logout" type="button">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Chiqish (Log Out)</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="workspace-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" title="Menyu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="greeting-block">
+                        <span id="headerGreeting" class="greeting-tag">Hello, User</span>
+                        <div class="board-heading-row">
+                            <h1 id="activeBoardTitle" class="active-board-title">Mening loyiham</h1>
+                            <span id="saveStatusBadge" class="save-badge">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Saqlandi</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="searchInput" type="text" placeholder="Vazifa yoki teg qidirish...">
+                        <button id="clearSearchBtn" class="clear-search hidden" type="button" title="Tozalash">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div id="filterGroup" class="filter-pills">
+                        <button class="filter-pill active" type="button" data-filter="all">Barchasi</button>
+                        <button class="filter-pill" type="button" data-filter="high">High</button>
+                        <button class="filter-pill" type="button" data-filter="medium">Medium</button>
+                        <button class="filter-pill" type="button" data-filter="low">Low</button>
+                    </div>
+
+                    <div class="topbar-actions">
+                        <button id="manualSaveBtn" class="icon-btn" type="button" title="Doskani saqlash">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                        </button>
+                        <button id="themeToggleBtn" class="icon-btn" type="button" title="Dark / Light rejim">
+                            <i class="fa-solid fa-sun"></i>
+                        </button>
+                        <button id="addColumnHeaderBtn" class="btn-secondary" type="button">
+                            <i class="fa-solid fa-table-columns"></i>
+                            <span>Ustun</span>
+                        </button>
+                        <button id="addTaskHeaderBtn" class="btn-primary" type="button">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Yangi vazifa</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="board-stage">
+                <div id="kanbanBoard" class="kanban-board"></div>
+            </main>
+        </div>
+    </div>
+
+    <div id="taskModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="taskModalTitle">Yangi vazifa</h3>
+                <button id="closeTaskModal" class="icon-btn" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="taskForm" class="modal-form" novalidate>
+                <input id="taskEditId" type="hidden">
+                <div class="input-group">
+                    <label for="taskTitleInput">Vazifa sarlavhasi <span class="req">*</span></label>
+                    <input id="taskTitleInput" class="plain-input" type="text" placeholder="Masalan: Landing sahifa dizaynini yakunlash">
+                </div>
+
+                <div class="input-group">
+                    <label for="taskDescInput">Tavsif</label>
+                    <textarea id="taskDescInput" class="plain-textarea" rows="3" placeholder="Vazifa tafsilotlari va bajarish qadamlari..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="taskColumnSelect">Ustun</label>
+                        <select id="taskColumnSelect" class="plain-select"></select>
+                    </div>
+                    <div class="input-group">
+                        <label for="taskPrioritySelect">Muhimlik darajasi</label>
+                        <select id="taskPrioritySelect" class="plain-select">
+                            <option value="high">High — Yuqori</option>
+                            <option value="medium" selected>Medium — O‘rta</option>
+                            <option value="low">Low — Past</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="taskTagSelect">Kategoriya (Teg)</label>
+                        <select id="taskTagSelect" class="plain-select">
+                            <option value="UI/UX">UI/UX</option>
+                            <option value="Frontend">Frontend</option>
+                            <option value="Backend">Backend</option>
+                            <option value="Feature">Feature</option>
+                            <option value="Bug">Bug</option>
+                            <option value="Testing">Testing</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="taskDueInput">Muddat</label>
+                        <input id="taskDueInput" class="plain-input" type="text" placeholder="Masalan: 24 Dek">
+                    </div>
+                </div>
+
+                <div id="taskFormError" class="form-error hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="taskFormErrorText"></span>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="cancelTaskBtn" class="btn-secondary" type="button">Bekor qilish</button>
+                    <button class="btn-primary" type="submit">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Saqlash</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="columnModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3 id="columnModalTitle">Yangi ustun</h3>
+                <button id="closeColumnModal" class="icon-btn" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="columnForm" class="modal-form" novalidate>
+                <input id="columnEditId" type="hidden">
+                <div class="input-group">
+                    <label for="columnTitleInput">Ustun nomi <span class="req">*</span></label>
+                    <input id="columnTitleInput" class="plain-input" type="text" placeholder="Masalan: Code Review">
+                </div>
+
+                <div class="input-group">
+                    <label>Ustun urg‘u rangi</label>
+                    <div id="columnColorPicker" class="swatch-grid">
+                        <button type="button" class="swatch-btn active" data-color="#6366F1" style="background:#6366F1" aria-label="Indigo"></button>
+                        <button type="button" class="swatch-btn" data-color="#06B6D4" style="background:#06B6D4" aria-label="Cyan"></button>
+                        <button type="button" class="swatch-btn" data-color="#F59E0B" style="background:#F59E0B" aria-label="Amber"></button>
+                        <button type="button" class="swatch-btn" data-color="#10B981" style="background:#10B981" aria-label="Emerald"></button>
+                        <button type="button" class="swatch-btn" data-color="#F43F5E" style="background:#F43F5E" aria-label="Rose"></button>
+                        <button type="button" class="swatch-btn" data-color="#A855F7" style="background:#A855F7" aria-label="Purple"></button>
+                    </div>
+                </div>
+
+                <div id="columnFormError" class="form-error hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="columnFormErrorText"></span>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="cancelColumnBtn" class="btn-secondary" type="button">Bekor qilish</button>
+                    <button class="btn-primary" type="submit">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Saqlash</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="boardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3 id="boardModalTitle">Yangi loyiha doskasi</h3>
+                <button id="closeBoardModal" class="icon-btn" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="boardForm" class="modal-form" novalidate>
+                <input id="boardEditId" type="hidden">
+                <div class="input-group">
+                    <label for="boardTitleInput">Doska nomi <span class="req">*</span></label>
+                    <input id="boardTitleInput" class="plain-input" type="text" placeholder="Masalan: Mobile App Sprint">
+                </div>
+
+                <div class="input-group">
+                    <label>Doska ikonkasi</label>
+                    <div id="boardIconPicker" class="icon-picker-grid">
+                        <button type="button" class="icon-choice active" data-icon="fa-rocket"><i class="fa-solid fa-rocket"></i></button>
+                        <button type="button" class="icon-choice" data-icon="fa-code"><i class="fa-solid fa-code"></i></button>
+                        <button type="button" class="icon-choice" data-icon="fa-palette"><i class="fa-solid fa-palette"></i></button>
+                        <button type="button" class="icon-choice" data-icon="fa-briefcase"><i class="fa-solid fa-briefcase"></i></button>
+                        <button type="button" class="icon-choice" data-icon="fa-graduation-cap"><i class="fa-solid fa-graduation-cap"></i></button>
+                        <button type="button" class="icon-choice" data-icon="fa-bolt"><i class="fa-solid fa-bolt"></i></button>
+                    </div>
+                </div>
+
+                <div id="boardFormError" class="form-error hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="boardFormErrorText"></span>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="cancelBoardBtn" class="btn-secondary" type="button">Bekor qilish</button>
+                    <button class="btn-primary" type="submit">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Saqlash</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3 id="confirmTitle">Tasdiqlash</h3>
+                <button id="closeConfirmModal" class="icon-btn" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="confirmMessage" class="confirm-text"></p>
+            <div class="modal-actions">
+                <button id="confirmCancelBtn" class="btn-secondary" type="button">Bekor qilish</button>
+                <button id="confirmOkBtn" class="btn-danger" type="button">
+                    <i class="fa-solid fa-trash"></i>
+                    <span>Tasdiqlash</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="socialAuthModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <div class="social-modal-title">
+                    <span id="socialModalIconBox" class="social-modal-icon google">
+                        <i id="socialModalIcon" class="fa-brands fa-google"></i>
+                    </span>
+                    <h3 id="socialModalTitle">Google orqali kirish</h3>
+                </div>
+                <button id="closeSocialModal" class="icon-btn" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="realProviderWrap" class="real-provider-wrap hidden">
+                <p id="realProviderHint" class="social-modal-desc"></p>
+                <div id="realProviderContainer" class="real-provider-container"></div>
+            </div>
+
+            <form id="socialAuthForm" class="modal-form" novalidate>
+                <p id="socialModalDesc" class="social-modal-desc">Google hisobingiz ma‘lumotlarini kiriting yoki rasmiy Google OAuth tugmasidan foydalaning.</p>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="socialFirstName">Ism <span class="req">*</span></label>
+                        <input id="socialFirstName" class="plain-input" type="text" placeholder="Ismingiz">
+                    </div>
+                    <div class="input-group">
+                        <label for="socialLastName">Familiya <span class="opt">(ixtiyoriy)</span></label>
+                        <input id="socialLastName" class="plain-input" type="text" placeholder="Familiyangiz">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label id="socialHandleLabel" for="socialHandleInput">Google Email <span class="req">*</span></label>
+                    <input id="socialHandleInput" class="plain-input" type="email" placeholder="ismingiz@gmail.com">
+                </div>
+
+                <div id="socialFormError" class="form-error hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="socialFormErrorText"></span>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="cancelSocialBtn" class="btn-secondary" type="button">Bekor qilish</button>
+                    <button id="socialSubmitBtn" class="btn-primary" type="submit">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Davom etish</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
